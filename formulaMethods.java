@@ -1,4 +1,5 @@
 public class formulaMethods{
+    // Withheld tax
     public static double WHTAX(double salary, double overtime){
         double computedWHTAX;
         double gross_ot = (salary/2) + overtime;
@@ -36,7 +37,7 @@ public class formulaMethods{
             return 0;
         }
     }
-    // dedaksean
+    // deduction
     public static double[] deduc (double grosspay, int absent, double rate){
         double[] total = new double[4];
         double sss = (grosspay*0.05)/2;
@@ -66,7 +67,7 @@ public class formulaMethods{
         int computationABSENT = 10 - attend;
         return computationABSENT;
     }
-    // arly or deli wej
+    // hourly/daily rate
     public static double rate(double salary,String status){
         if (status.equals("R") || status.equals("P")){
             double computedHOURLY = salary/160; //20 days * 8 hrs = 160
@@ -82,7 +83,7 @@ public class formulaMethods{
         double computationOTR = rate*1.3*othours;
         return computationOTR;
     }
-    //grospei
+    // grosspay
     public static double GrossPay (double salary, double ot, String status,int days){
         if(status.equals("R") || status.equals("P")){
         double computationGP = (salary/2) + ot;
@@ -93,7 +94,7 @@ public class formulaMethods{
            return computationGP;
         }
     }
-    // netpei
+    // netpay
     public static double NetPay (double gross, double deduction, double tax){
         double computationNETPAY = gross - deduction - tax;
         return computationNETPAY;
