@@ -1,36 +1,35 @@
 public class formulaMethods{
     // Withheld tax
-    public static double WHTAX(double salary, double overtime){
+    public static double WHTAX(double grosspay){
         double computedWHTAX;
-        double gross_ot = (salary/2) + overtime;
-        if (gross_ot>20833){
-            gross_ot -= 20833;
-            double basetax = 0;
-            computedWHTAX = (gross_ot*0.15) + basetax;
-            return computedWHTAX;
-        }
-        else if (gross_ot>33333){
-            gross_ot -= 33333;
-            double basetax = 1875;
-            computedWHTAX = (gross_ot*0.20) + basetax;
-            return computedWHTAX;
-        }
-        else if (gross_ot>66667){
-            gross_ot -= 66667;
-            double basetax = 8542;
-            computedWHTAX = (gross_ot*0.25) + basetax;
-            return computedWHTAX;
-        }
-        else if (gross_ot >166667){
-            gross_ot -= 166667;
-            double basetax = 33542;
-            computedWHTAX = (gross_ot*0.30) + basetax;
-            return computedWHTAX;
-        }
-        else if (gross_ot > 666667){
-            gross_ot -= 666667;
+        if (grosspay > 666667){
+            grosspay -= 666667;
             double basetax = 183542;
-            computedWHTAX = (gross_ot*0.35) + basetax;
+            computedWHTAX = (grosspay*0.35) + basetax;
+            return computedWHTAX;
+        }
+        else if (grosspay >166667){
+            grosspay -= 166667;
+            double basetax = 33542;
+            computedWHTAX = (grosspay*0.30) + basetax;
+            return computedWHTAX;
+        }
+        else if (grosspay>66667){
+            grosspay -= 66667;
+            double basetax = 8542;
+            computedWHTAX = (grosspay*0.25) + basetax;
+            return computedWHTAX;
+        }
+        else if (grosspay>33333){
+            grosspay -= 33333;
+            double basetax = 1875;
+            computedWHTAX = (grosspay*0.20) + basetax;
+            return computedWHTAX;
+        }
+        else if (grosspay>20833){
+            grosspay -= 20833;
+            double basetax = 0;
+            computedWHTAX = (grosspay*0.15) + basetax;
             return computedWHTAX;
         }
         else{
